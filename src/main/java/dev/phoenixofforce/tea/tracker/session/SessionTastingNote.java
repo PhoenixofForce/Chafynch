@@ -1,29 +1,23 @@
 package dev.phoenixofforce.tea.tracker.session;
 
+import dev.phoenixofforce.tea.tracker.BaseEntity;
 import dev.phoenixofforce.tea.tracker.session.tasting_note.TastingNote;
 
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.proxy.HibernateProxy;
 
 import lombok.*;
 
 import jakarta.persistence.*;
 
-import java.util.Objects;
-
 @Entity
 @Table(name = "session_tasting_notes")
 @Getter
 @Setter
-@ToString
+@ToString(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class SessionTastingNote {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class SessionTastingNote extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "session_id", nullable = false)
@@ -40,26 +34,4 @@ public class SessionTastingNote {
     private String category;
 
     private String subCategory;
-
-    @Override
-    public final boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) return false;
-        Class<?> oEffectiveClass = o instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass()
-            : o.getClass();
-        Class<?> thisEffectiveClass = this instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass()
-            : this.getClass();
-        if (thisEffectiveClass != oEffectiveClass) return false;
-        SessionTastingNote tastingNote = (SessionTastingNote) o;
-        return Objects.equals(getId(), tastingNote.getId());
-    }
-
-    @Override
-    public final int hashCode() {
-        return this instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass().hashCode()
-            : getClass().hashCode();
-    }
 }

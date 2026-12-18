@@ -1,5 +1,7 @@
 package dev.phoenixofforce.tea.tracker.web_extraction;
 
+import dev.phoenixofforce.tea.tracker.BaseEntity;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,11 +18,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class RawProfile {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class RawProfile extends BaseEntity {
 
     private String name;
 

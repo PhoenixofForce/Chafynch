@@ -20,6 +20,7 @@ public class VendorService {
 
     private final LocationService locationService;
 
+    @Transactional(readOnly = true)
     public List<VendorOverviewDto> find(String query) {
         return vendorRepository.findVendorOverviews(query)
             .stream()

@@ -1,5 +1,6 @@
 package dev.phoenixofforce.tea.tracker.tea;
 
+import dev.phoenixofforce.tea.tracker.BaseEntity;
 import dev.phoenixofforce.tea.tracker.location.Location;
 import dev.phoenixofforce.tea.tracker.tea.cultivar.Cultivar;
 import dev.phoenixofforce.tea.tracker.tea.type.TeaType;
@@ -7,7 +8,6 @@ import dev.phoenixofforce.tea.tracker.vendor.Vendor;
 
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.proxy.HibernateProxy;
 
 import lombok.*;
 
@@ -15,20 +15,15 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Objects;
 
 @Entity
 @Table(name = "tea")
 @Getter
 @Setter
-@ToString
+@ToString(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Tea {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Tea extends BaseEntity {
 
     @Column(nullable = false)
     private String name;
@@ -69,26 +64,4 @@ public class Tea {
     private String website;
 
     private Integer rating;
-
-    @Override
-    public final boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) return false;
-        Class<?> oEffectiveClass = o instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass()
-            : o.getClass();
-        Class<?> thisEffectiveClass = this instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass()
-            : this.getClass();
-        if (thisEffectiveClass != oEffectiveClass) return false;
-        Tea tea = (Tea) o;
-        return getId() != null && Objects.equals(getId(), tea.getId());
-    }
-
-    @Override
-    public final int hashCode() {
-        return this instanceof HibernateProxy proxy
-            ? proxy.getHibernateLazyInitializer().getPersistentClass().hashCode()
-            : getClass().hashCode();
-    }
 }
