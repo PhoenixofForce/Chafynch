@@ -11,7 +11,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/teas")
+@RequestMapping("/teas")
 @RequiredArgsConstructor
 public class TeaController {
 

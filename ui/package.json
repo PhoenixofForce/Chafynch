@@ -35,7 +35,7 @@
 		"license-file": "npx --yes license-checker-rseidelsohn@5.0.1 --excludePrivatePackages --plainVertical",
 		"license-check": "npx --yes license-checker-rseidelsohn@5.0.1 --excludePrivatePackages --summary --onlyAllow \"MIT;MIT-0;ISC;Apache-2.0;BSD-2-Clause;BSD-3-Clause;0BSD;BlueOak-1.0.0;CC0-1.0;Python-2.0;MPL-2.0;(MPL-2.0 OR Apache-2.0);(MIT OR CC0-1.0)\"",
 		"fix": "npm run lint-fix && npm run format-fix",
-		"generate:api": "npx openapi-typescript http://localhost:8080/v3/api-docs -o src/lib/api/gen/schema.d.ts && node scripts/extract-types.cjs",
+		"generate:api": "npx openapi-typescript http://localhost:8080/api/v3/api-docs -o src/lib/api/gen/schema.d.ts && node scripts/extract-types.cjs",
 		"generate:countries": "node scripts/generate-countries.cjs",
 		"update": "ncu -i --cooldown 14 --peer --no-deprecated --format group",
 		"update:minor": "npm run update -- --target minor",

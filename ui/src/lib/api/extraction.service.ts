@@ -2,16 +2,16 @@ import { api, mutate, unwrap } from './client';
 import type { ExtractionProfile, ExtractionResult } from './gen/types';
 
 function getAll(): Promise<ExtractionProfile[]> {
-	return unwrap(api.GET('/api/extract/all'));
+	return unwrap(api.GET('/extract/all'));
 }
 
 function create(extractionProfile: ExtractionProfile) {
-	return mutate(api.POST('/api/extract', { body: extractionProfile }));
+	return mutate(api.POST('/extract', { body: extractionProfile }));
 }
 
 function update(extractionProfile: ExtractionProfile) {
 	return mutate(
-		api.PUT('/api/extract/{id}', {
+		api.PUT('/extract/{id}', {
 			body: extractionProfile,
 			params: { path: { id: extractionProfile.id } }
 		})
@@ -20,18 +20,18 @@ function update(extractionProfile: ExtractionProfile) {
 
 function deleteProfile(extractionProfile: ExtractionProfile) {
 	return mutate(
-		api.DELETE('/api/extract/{id}', {
+		api.DELETE('/extract/{id}', {
 			params: { path: { id: extractionProfile.id } }
 		})
 	);
 }
 
 function extract(url: string): Promise<ExtractionResult> {
-	return unwrap(api.GET('/api/extract', { params: { query: { url } } }));
+	return unwrap(api.GET('/extract', { params: { query: { url } } }));
 }
 
 function extractWithProfile(url: string, profile: ExtractionProfile): Promise<ExtractionResult> {
-	return unwrap(api.POST('/api/extract/test', { params: { query: { url } }, body: profile }));
+	return unwrap(api.POST('/extract/test', { params: { query: { url } }, body: profile }));
 }
 
 export const extractionService = {

@@ -2,20 +2,20 @@ import { api, mutate, unwrap } from './client';
 import type { TeaDTO } from './gen/types';
 
 function create(tea: TeaDTO) {
-	return mutate(api.POST('/api/teas', { body: tea }));
+	return mutate(api.POST('/teas', { body: tea }));
 }
 
 function getAll() {
-	return unwrap(api.GET('/api/teas'));
+	return unwrap(api.GET('/teas'));
 }
 
 function getById(id: number) {
-	return unwrap(api.GET('/api/teas/{id}', { params: { path: { id: id } } }));
+	return unwrap(api.GET('/teas/{id}', { params: { path: { id: id } } }));
 }
 
 function update(tea: TeaDTO) {
 	return mutate(
-		api.PUT('/api/teas/{id}', {
+		api.PUT('/teas/{id}', {
 			body: tea,
 			params: { path: { id: tea.id! } }
 		})
@@ -23,7 +23,7 @@ function update(tea: TeaDTO) {
 }
 
 function remove(id: number) {
-	return mutate(api.DELETE('/api/teas/{id}', { params: { path: { id: id } } }));
+	return mutate(api.DELETE('/teas/{id}', { params: { path: { id: id } } }));
 }
 
 export const teaService = {

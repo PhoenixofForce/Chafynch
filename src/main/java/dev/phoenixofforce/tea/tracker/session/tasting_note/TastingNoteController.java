@@ -12,7 +12,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/tasting-notes")
+@RequestMapping("/tasting-notes")
 @RequiredArgsConstructor
 public class TastingNoteController {
 

@@ -5,7 +5,7 @@ import { invalidateAll } from '$app/navigation';
 import { toast } from '$lib/toast/toast.store.svelte';
 
 export const api = createClient<paths>({
-	baseUrl: ''
+	baseUrl: '/api'
 });
 
 api.use({

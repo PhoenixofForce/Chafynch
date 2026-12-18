@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-	'/api/vendors/{id}': {
+	'/vendors/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -20,7 +20,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/teas/{id}': {
+	'/teas/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -36,7 +36,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/tea-types/{id}': {
+	'/tea-types/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -52,7 +52,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/sessions/{id}': {
+	'/sessions/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -68,7 +68,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/extract/{id}': {
+	'/extract/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -84,7 +84,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/cultivars/{id}': {
+	'/cultivars/{id}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -100,7 +100,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/vendors': {
+	'/vendors': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -116,7 +116,23 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/teas': {
+	'/test/files': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get: operations['serve'];
+		put?: never;
+		post: operations['uploadFile'];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/teas': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -132,7 +148,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/tea-types': {
+	'/tea-types': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -148,7 +164,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/sessions/{teaId}': {
+	'/sessions/{teaId}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -164,7 +180,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/extract': {
+	'/extract': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -180,7 +196,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/extract/test': {
+	'/extract/test': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -196,7 +212,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/cultivars': {
+	'/cultivars': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -212,7 +228,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/tasting-notes': {
+	'/tasting-notes': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -228,7 +244,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/sessions/byTea/{teaId}': {
+	'/sessions/byTea/{teaId}': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -244,7 +260,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/sessions/brewing-methods': {
+	'/sessions/brewing-methods': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -260,7 +276,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/locations': {
+	'/locations': {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -276,7 +292,7 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/api/extract/all': {
+	'/extract/all': {
 		parameters: {
 			query?: never;
 			header?: never;
