@@ -1,10 +1,43 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { fileService } from '$lib/api/files.service.js';
+	import { toast } from '$lib/toast/toast.store.svelte.js';
 	import TeaCard from './teas/TeaCard.svelte';
 	import { Leaf } from '@lucide/svelte';
 
 	let { data } = $props();
+
+	let files = $state<FileList>();
+	let uploadImage = async () => {
+		console.log(files);
+		if (!files || files.length != 1) return;
+		const file = files[0];
+		await fileService.upload(file).then(() => toast.success('Successfully uploaded ' + file.name));
+		invalidateAll();
+	};
 </script>
+
+<input
+	class="file-input"
+	accept="image/png,image/jpeg,image/webp"
+	onchange={uploadImage}
+	type="file"
+	bind:files
+/>
+
+<div class="carousel max-h-80 w-120 bg-neutral-600">
+	{#each data.files as file (file)}
+		<div id="item-{file}" class="carousel-item w-full scroll-mt-14">
+			<img class="w-full object-contain" alt="some" src="/api/files/{file}" />
+		</div>
+	{/each}
+</div>
+<div class="flex w-full justify-center gap-2 py-2">
+	{#each data.files as file, i (file)}
+		<a class="btn btn-xs" href="#item-{file}">{i + 1}</a>
+	{/each}
+</div>
 
 <div class="stats mt-6 w-full stats-horizontal border border-base-300 bg-base-200 shadow">
 	<div class="stat">

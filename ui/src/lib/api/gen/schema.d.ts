@@ -116,22 +116,6 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
-	'/test/files': {
-		parameters: {
-			query?: never;
-			header?: never;
-			path?: never;
-			cookie?: never;
-		};
-		get: operations['serve'];
-		put?: never;
-		post: operations['uploadFile'];
-		delete?: never;
-		options?: never;
-		head?: never;
-		patch?: never;
-		trace?: never;
-	};
 	'/teas': {
 		parameters: {
 			query?: never;
@@ -174,6 +158,22 @@ export interface paths {
 		get?: never;
 		put?: never;
 		post: operations['createSession'];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/files': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get: operations['getAll'];
+		put?: never;
+		post: operations['uploadFile'];
 		delete?: never;
 		options?: never;
 		head?: never;
@@ -251,7 +251,7 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		get: operations['getAll'];
+		get: operations['getAll_1'];
 		put?: never;
 		post?: never;
 		delete?: never;
@@ -284,6 +284,22 @@ export interface paths {
 			cookie?: never;
 		};
 		get: operations['search_2'];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	'/files/{name}': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get: operations['serve'];
 		put?: never;
 		post?: never;
 		delete?: never;
@@ -901,6 +917,51 @@ export interface operations {
 			};
 		};
 	};
+	getAll: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description OK */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'*/*': string[];
+				};
+			};
+		};
+	};
+	uploadFile: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: {
+			content: {
+				'application/json': {
+					/** Format: binary */
+					file: string;
+				};
+			};
+		};
+		responses: {
+			/** @description OK */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content?: never;
+			};
+		};
+	};
 	extract: {
 		parameters: {
 			query: {
@@ -1038,7 +1099,7 @@ export interface operations {
 			};
 		};
 	};
-	getAll: {
+	getAll_1: {
 		parameters: {
 			query?: never;
 			header?: never;
@@ -1101,6 +1162,28 @@ export interface operations {
 				};
 				content: {
 					'*/*': components['schemas']['LocationDto'][];
+				};
+			};
+		};
+	};
+	serve: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				name: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description OK */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'*/*': string;
 				};
 			};
 		};

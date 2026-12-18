@@ -43,8 +43,8 @@ hide = true
 [tasks.external]
 dir = "docker"
 run = [
-	"docker desktop start --timeout 120 || true",
-	"docker compose --file compose.dev.yml up -d --wait",
+  "docker desktop start --timeout 120 || true",
+  "docker compose --file compose.dev.yml up -d --wait",
 ]
 description = "Starts docker compose with dev dependencies"
 
@@ -96,8 +96,8 @@ depends = ["ci:ui", "ci:service"]
 [tasks."ci:service"]
 description = "Does the same backend checks the ci does"
 run = [
-	"mvn spotless:check",
-	"mvn verify -Dcheckstyle.failOnViolation=true -Derrorprone.args=",
+  "mvn spotless:check",
+  "mvn verify -Dcheckstyle.failOnViolation=true -Derrorprone.args=",
 ]
 hide = true
 
@@ -184,8 +184,8 @@ hide = true
 [tasks.build]
 dir = "docker"
 run = [
-	"docker desktop start --timeout 120 || true",
-	"docker compose --file compose.test.yml build",
+  "docker desktop start --timeout 120 || true",
+  "docker compose --file compose.test.yml build",
 ]
 description = "Build the images locally"
 hide = true

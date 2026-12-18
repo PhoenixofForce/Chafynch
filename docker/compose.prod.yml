@@ -20,6 +20,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    volumes:
+      - ./data:/data
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-tea_tracker}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-tea_tracker}

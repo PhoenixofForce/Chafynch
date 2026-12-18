@@ -771,3 +771,13 @@ msgstr "Chafynch"
 #: src/routes/(app)/teas/[slug]/session/[sessionId]/TimerBar.svelte
 msgid "timer"
 msgstr "timer"
+
+#: src/routes/(app)/+page.svelte
+msgid "Successfully uploaded "
+msgstr "Successfully uploaded "
+
+#~ msgid "Error {e}"
+#~ msgstr "Error {e}"
+
+#~ msgid "Error "
+#~ msgstr "Error "
