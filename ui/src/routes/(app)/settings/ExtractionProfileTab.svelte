@@ -3,14 +3,14 @@
 	import Button from '$lib/basics/Button.svelte';
 	import { Plus } from '@lucide/svelte';
 	import ExtractionProfileDisplay from './ExtractionProfileDisplay.svelte';
-	import { createEditor } from '$lib/crud/editable.svelte';
+	import { Editor } from '$lib/crud/editable.svelte';
 	import Input from '$lib/basics/Input.svelte';
 	import { toast } from '$lib/toast/toast.store.svelte';
 
 	let { profiles = $bindable() }: { profiles: ExtractionProfile[] } = $props();
 	let importProfileJson = $state('');
 
-	const editor = createEditor<ExtractionProfile>();
+	const editor = new Editor<ExtractionProfile>();
 	function create() {
 		let baseProfile: Omit<ExtractionProfile, 'id'> = { name: '' };
 		try {

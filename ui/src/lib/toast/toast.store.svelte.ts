@@ -1,5 +1,3 @@
-import { SvelteMap } from 'svelte/reactivity';
-
 export type ToastKind = 'info' | 'success' | 'warning' | 'error';
 
 export type Toast = {
@@ -8,50 +6,49 @@ export type Toast = {
 	message: string;
 };
 
-let nextId = 0;
-const toasts = $state<Toast[]>([]);
-const timers = new SvelteMap<number, ReturnType<typeof setTimeout>>();
+class ToastService {
+	#nextId = 0;
+	#toasts = $state<Toast[]>([]);
+	#timers = new Map<number, ReturnType<typeof setTimeout>>();
 
-function show(kind: ToastKind, message: string) {
-	const id = nextId++;
-	toasts.push({ id, kind, message });
-	timers.set(
-		id,
-		setTimeout(() => dismiss(id), 4000)
-	);
-}
-
-function infoToast(message: string) {
-	show('info', message);
-}
-
-function successToast(message: string) {
-	show('success', message);
-}
-
-function warningToast(message: string) {
-	show('warning', message);
-}
-
-function errorToast(message: string) {
-	show('error', message);
-}
-
-function dismiss(id: number) {
-	const timer = timers.get(id);
-	if (timer) {
-		clearTimeout(timer);
-		timers.delete(id);
+	get values() {
+		return this.#toasts;
 	}
-	const index = toasts.findIndex((e) => e.id === id);
-	if (index >= 0) toasts.splice(index, 1);
+
+	show(kind: ToastKind, message: string) {
+		const id = this.#nextId++;
+		this.#toasts.push({ id, kind, message });
+		this.#timers.set(
+			id,
+			setTimeout(() => this.dismiss(id), 4000)
+		);
+	}
+
+	info(message: string) {
+		this.show('info', message);
+	}
+
+	success(message: string) {
+		this.show('success', message);
+	}
+
+	warning(message: string) {
+		this.show('warning', message);
+	}
+
+	error(message: string) {
+		this.show('error', message);
+	}
+
+	dismiss(id: number) {
+		const timer = this.#timers.get(id);
+		if (timer) {
+			clearTimeout(timer);
+			this.#timers.delete(id);
+		}
+		const index = this.#toasts.findIndex((e) => e.id === id);
+		if (index >= 0) this.#toasts.splice(index, 1);
+	}
 }
 
-export const toast = {
-	values: toasts,
-	info: infoToast,
-	success: successToast,
-	warning: warningToast,
-	error: errorToast,
-	dismiss
-};
+export const toast = new ToastService();

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { VendorDto } from '$lib/api/gen/types.js';
 	import BasicEntityCard from '$lib/crud/BasicEntityCard.svelte';
-	import { createEditor } from '$lib/crud/editable.svelte.js';
+	import { Editor } from '$lib/crud/editable.svelte.js';
 	import { Leaf, MapPin, Plus, Scale } from '@lucide/svelte';
 	import Button from '$lib/basics/Button.svelte';
 	import Input from '$lib/basics/Input.svelte';
@@ -11,7 +11,7 @@
 	import { toast } from '$lib/toast/toast.store.svelte.js';
 
 	const { data } = $props();
-	const editor = createEditor<VendorDto>();
+	const editor = new Editor<VendorDto>();
 
 	function create() {
 		const draft: VendorDto = {

@@ -3,13 +3,13 @@
 	import BasicEntityCard from '$lib/crud/BasicEntityCard.svelte';
 	import Button from '$lib/basics/Button.svelte';
 	import Input from '$lib/basics/Input.svelte';
-	import { createEditor } from '$lib/crud/editable.svelte.js';
+	import { Editor } from '$lib/crud/editable.svelte.js';
 	import { Plus } from '@lucide/svelte';
 	import { teaTypeService } from '$lib/api/teaType.service.js';
 	import { toast } from '$lib/toast/toast.store.svelte.js';
 
 	const { data } = $props();
-	const editor = createEditor<TeaTypeDto>();
+	const editor = new Editor<TeaTypeDto>();
 
 	function create() {
 		const draft: TeaTypeDto = {

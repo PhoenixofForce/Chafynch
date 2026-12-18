@@ -10,6 +10,16 @@ import svelteConfig from './svelte.config.js';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
+const noFactoryWithGetters = {
+	selector: 'ReturnStatement > ObjectExpression > Property[kind="get"]',
+	message: 'Use a class with $state fields instead of a factory function returning getters.'
+};
+
+const noSingletonOutsideStore = {
+	selector: 'ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > NewExpression',
+	message: 'Exported singletons belong in a *.store.svelte.ts file.'
+};
+
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 	js.configs.recommended,
@@ -37,6 +47,39 @@ export default defineConfig(
 				parser: ts.parser,
 				svelteConfig
 			}
+		}
+	},
+	{
+		// Rune modules: classes instead of getter factories, singletons only in *.store.svelte.ts.
+		// Both selectors live in one rule entry, because a later config would replace the rule, not merge it.
+		files: ['**/*.svelte.ts'],
+		ignores: ['**/*.store.svelte.ts'],
+		rules: {
+			'no-restricted-syntax': ['error', noFactoryWithGetters, noSingletonOutsideStore]
+		}
+	},
+	{
+		files: ['**/*.store.svelte.ts'],
+		rules: {
+			'no-restricted-syntax': ['error', noFactoryWithGetters]
+		}
+	},
+	{
+		// Components go through the services in $lib/api, never the raw client.
+		files: ['src/**/*.ts', 'src/**/*.svelte'],
+		ignores: ['src/lib/api/**'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							group: ['$lib/api/client', '**/api/client'],
+							message: 'Use a service from $lib/api instead of the raw client.'
+						}
+					]
+				}
+			]
 		}
 	}
 );

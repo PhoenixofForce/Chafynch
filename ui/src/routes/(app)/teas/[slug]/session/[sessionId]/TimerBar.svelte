@@ -4,7 +4,7 @@
 	import { Pause, Play, X } from '@lucide/svelte';
 	import Checkbox from '$lib/basics/Checkbox.svelte';
 	import type { InfusionDto } from '$lib/api/gen/types';
-	import { timerState } from './timer.svelte';
+	import { timerState } from './timer.store.svelte';
 
 	let { activeInfusion }: { activeInfusion?: InfusionDto } = $props();
 	let timingDone = $derived(!!(timerState.target ?? activeInfusion)?.infusionTime);

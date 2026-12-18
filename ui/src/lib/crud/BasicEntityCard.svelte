@@ -1,5 +1,5 @@
 <script generics="T extends {id: number}" lang="ts">
-	import type { createEditor } from '$lib/crud/editable.svelte';
+	import type { Editor } from '$lib/crud/editable.svelte';
 	import type { Snippet } from 'svelte';
 	import { Check, Pen, Trash, X } from '@lucide/svelte';
 	import Button from '../basics/Button.svelte';
@@ -7,7 +7,7 @@
 
 	type Props = {
 		entity: T;
-		editor: ReturnType<typeof createEditor<T>>;
+		editor: Editor<T>;
 		onSave: (t: T, isNew: boolean) => void;
 		onDelete: (t: T) => void;
 

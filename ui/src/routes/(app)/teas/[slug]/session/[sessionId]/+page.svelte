@@ -14,7 +14,7 @@
 	import { sessionService } from '$lib/api/session.service.js';
 	import Loading from '$lib/basics/Loading.svelte';
 	import { onDestroy } from 'svelte';
-	import { timerState } from './timer.svelte.js';
+	import { timerState } from './timer.store.svelte.js';
 
 	let { data } = $props();
 	let session = $state(data.session);

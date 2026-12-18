@@ -8,7 +8,7 @@
 	import Select from '$lib/basics/Select.svelte';
 	import Tabs from '$lib/basics/Tabs.svelte';
 	import BasicEntityCard from '$lib/crud/BasicEntityCard.svelte';
-	import type { createEditor } from '$lib/crud/editable.svelte';
+	import { Editor } from '$lib/crud/editable.svelte';
 	import { toast } from '$lib/toast/toast.store.svelte';
 	import { Plus, Send, X } from '@lucide/svelte';
 
@@ -31,8 +31,7 @@
 	let {
 		profile = $bindable(),
 		editor
-	}: { profile: ExtractionProfile; editor: ReturnType<typeof createEditor<ExtractionProfile>> } =
-		$props();
+	}: { profile: ExtractionProfile; editor: Editor<ExtractionProfile> } = $props();
 
 	let isTestRunning = $state(false);
 	let testUrl = $state('');
