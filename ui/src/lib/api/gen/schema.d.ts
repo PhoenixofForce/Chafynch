@@ -370,6 +370,7 @@ export interface components {
 			/** Format: int32 */
 			rating?: number;
 			tastingNotes?: string[];
+			images?: string[];
 		};
 		TeaTypeDto: {
 			/** Format: int64 */
@@ -435,6 +436,11 @@ export interface components {
 			/** Format: int64 */
 			id: number;
 			name: string;
+		};
+		Image: {
+			/** Format: uuid */
+			id?: string;
+			extension?: string;
 		};
 		ExtractionDetail: {
 			fieldName?: string;
@@ -958,7 +964,9 @@ export interface operations {
 				headers: {
 					[name: string]: unknown;
 				};
-				content?: never;
+				content: {
+					'*/*': components['schemas']['Image'];
+				};
 			};
 		};
 	};

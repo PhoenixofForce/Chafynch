@@ -781,3 +781,12 @@ msgstr ""
 
 #~ msgid "Error "
 #~ msgstr ""
+
+#~ msgid "<0/> <1/> <2/> <3/> <4/> <5/> <6/> <7/> <8/> disabled={0} <9/> <10/>"
+#~ msgstr ""
+
+#~ msgid "<0/> <1/> <2/> <3/> <4/> <5/> <6/> <7/> <8/> <9/> {0} Dateien <10/> <11/>"
+#~ msgstr ""
+
+#~ msgid "- file"
+#~ msgstr ""

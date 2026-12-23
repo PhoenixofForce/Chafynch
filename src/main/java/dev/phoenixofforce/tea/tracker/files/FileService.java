@@ -50,9 +50,9 @@ public class FileService {
     }
 
     @Transactional
-    public void store(MultipartFile file) {
+    public Image store(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            return;
+            return null;
         }
         if (!FILE_TYPES.containsKey(file.getContentType())) {
             throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE);
@@ -71,6 +71,7 @@ public class FileService {
             log.info("Saved at {}", target.getParent().toAbsolutePath());
             Files.createDirectories(target.getParent());
             Files.copy(stream, target);
+            return image;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

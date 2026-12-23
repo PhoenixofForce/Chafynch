@@ -17,6 +17,7 @@
 	import { vendorService } from '$lib/api/vendor.service';
 	import { extractionService } from '$lib/api/extraction.service';
 	import { toast } from '$lib/toast/toast.store.svelte';
+	import { fileService } from '$lib/api/files.service';
 
 	let {
 		form = $bindable({
@@ -94,7 +95,14 @@
 		return resolve('/teas');
 	}
 
-	function save() {
+	async function save() {
+		const images = [];
+		for (const file of files) {
+			const image = await fileService.upload(file);
+			if (image && image.id) images.push(image.id);
+		}
+
+		form.images = images;
 		if (editing) {
 			return teaService.update(form);
 		}
@@ -121,6 +129,16 @@
 			target[key] = source[key];
 		}
 	}
+
+	let files = $state<File[]>([]);
+	let uploadImage = async (e: Event) => {
+		const target = e.target as HTMLInputElement;
+
+		let uniqueFiles = Array.from(target.files ?? []);
+		uniqueFiles = uniqueFiles.filter((e: File) => !files.some((f) => f.name === e.name)) ?? [];
+
+		files = [...(files ?? []), ...uniqueFiles];
+	};
 </script>
 
 <h1 class="text-3xl font-bold text-base-content">
@@ -332,6 +350,20 @@
 			</div>
 		</div>
 	</fieldset>
+
+	<input
+		class="file-input"
+		accept="image/png,image/jpeg,image/webp"
+		disabled={loading || submitting}
+		multiple
+		onchange={uploadImage}
+		type="file"
+	/>
+	<ul>
+		{#each files as file (file.name)}
+			<li>{file.name}</li>
+		{/each}
+	</ul>
 
 	{#if error}
 		<div class="alert alert-error">{error}</div>

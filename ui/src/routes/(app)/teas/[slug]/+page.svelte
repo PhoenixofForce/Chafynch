@@ -57,6 +57,19 @@
 	}
 </script>
 
+<div class="carousel max-h-80 w-120 bg-neutral-600">
+	{#each data.tea.images as file (file)}
+		<div id="item-{file}" class="carousel-item w-full scroll-mt-14">
+			<img class="w-full object-contain" alt="some" src="/api/files/{file}" />
+		</div>
+	{/each}
+</div>
+<div class="flex w-full justify-center gap-2 py-2">
+	{#each data.tea.images as file, i (file)}
+		<a class="btn btn-xs" href="#item-{file}">{i + 1}</a>
+	{/each}
+</div>
+
 <div class="grid w-full max-w-full grid-cols-1 gap-8 md:grid-cols-[2fr_5fr] md:gap-12">
 	<div class="md:col-start-2 md:row-start-1">{@render header()}</div>
 	<div class="md:relative md:col-start-1 md:row-start-1">{@render country()}</div>

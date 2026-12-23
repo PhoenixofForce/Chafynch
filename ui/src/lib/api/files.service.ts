@@ -1,6 +1,7 @@
 import { api, unwrap } from './client';
+import type { Image } from './gen/types';
 
-function upload(file: File) {
+function upload(file: File): Promise<Image> {
 	return unwrap(
 		api.POST('/files', {
 			body: { file: file as unknown as string },

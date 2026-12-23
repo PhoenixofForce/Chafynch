@@ -1,5 +1,7 @@
 package dev.phoenixofforce.tea.tracker.tea;
 
+import dev.phoenixofforce.tea.tracker.files.Image;
+import dev.phoenixofforce.tea.tracker.files.ImageRepository;
 import dev.phoenixofforce.tea.tracker.location.LocationService;
 import dev.phoenixofforce.tea.tracker.session.SessionDto;
 import dev.phoenixofforce.tea.tracker.session.SessionService;
@@ -18,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -34,6 +37,8 @@ public class TeaService {
     private final LocationService locationService;
 
     private final SessionService sessionService;
+
+    private final ImageRepository imageRepository;
 
     @Transactional(readOnly = true)
     public List<TeaDTO> findAll() {
@@ -146,5 +151,8 @@ public class TeaService {
         } else {
             tea.setOriginLocation(null);
         }
+
+        List<Image> images = imageRepository.findAllById(dto.getImages().stream().map(UUID::fromString).toList());
+        tea.setImages(images);
     }
 }

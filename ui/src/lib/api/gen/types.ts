@@ -12,6 +12,7 @@ export type TastingNoteDto = components['schemas']['TastingNoteDto'];
 export type ExtractionFieldSetting = components['schemas']['ExtractionFieldSetting'];
 export type ExtractionProfile = components['schemas']['ExtractionProfile'];
 export type CultivarDto = components['schemas']['CultivarDto'];
+export type Image = components['schemas']['Image'];
 export type ExtractionDetail = components['schemas']['ExtractionDetail'];
 export type ExtractionResult = components['schemas']['ExtractionResult'];
 export type VendorOverviewDto = components['schemas']['VendorOverviewDto'];

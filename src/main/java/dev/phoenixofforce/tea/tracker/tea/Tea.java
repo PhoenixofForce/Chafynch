@@ -1,6 +1,7 @@
 package dev.phoenixofforce.tea.tracker.tea;
 
 import dev.phoenixofforce.tea.tracker.BaseEntity;
+import dev.phoenixofforce.tea.tracker.files.Image;
 import dev.phoenixofforce.tea.tracker.location.Location;
 import dev.phoenixofforce.tea.tracker.tea.cultivar.Cultivar;
 import dev.phoenixofforce.tea.tracker.tea.type.TeaType;
@@ -15,6 +16,8 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tea")
@@ -64,4 +67,11 @@ public class Tea extends BaseEntity {
     private String website;
 
     private Integer rating;
+
+    @ManyToMany
+    @JoinTable(name = "tea_image",
+        joinColumns = @JoinColumn(name = "tea_id"),
+        inverseJoinColumns = @JoinColumn(name = "image_id"))
+    @OrderColumn(name = "position")
+    private List<Image> images = new ArrayList<>();
 }

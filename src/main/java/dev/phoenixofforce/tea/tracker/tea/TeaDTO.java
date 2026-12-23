@@ -52,6 +52,8 @@ public class TeaDTO {
 
     private List<String> tastingNotes = new ArrayList<>();
 
+    private List<String> images = new ArrayList<>();
+
     public static TeaDTO from(Tea tea) {
         TeaDTO dto = new TeaDTO();
         dto.setId(tea.getId());
@@ -75,6 +77,7 @@ public class TeaDTO {
         if (tea.getWebsite() != null) dto.setWebsite(tea.getWebsite());
         if (tea.getHarvestYear() != null) dto.setHarvestYear(tea.getHarvestYear());
         if (tea.getHarvestLabel() != null) dto.setHarvestLabel(tea.getHarvestLabel());
+        dto.setImages(tea.getImages().stream().map(i -> i.getId().toString()).toList());
 
         return dto;
     }

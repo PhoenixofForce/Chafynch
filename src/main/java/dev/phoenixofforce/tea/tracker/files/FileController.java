@@ -35,8 +35,8 @@ public class FileController {
     }
 
     @PostMapping
-    public void uploadFile(@RequestParam MultipartFile file) {
-        service.store(file);
+    public Image uploadFile(@RequestParam MultipartFile file) {
+        return service.store(file);
     }
 
 }
